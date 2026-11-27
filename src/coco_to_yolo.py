@@ -7,18 +7,19 @@ was measured on.
 
 Single class: "uav" (category_id 0 in all 4 scene jsons).
 """
+
 import json
 import os
 import shutil
 
-REPO = "/home/claude/sidd_repo"
+REPO = "./SIDD"
 SCENES = {
     "sky": f"{REPO}/sky/coco格式/sky2coco",
     "city": f"{REPO}/city/coco格式/cococity",
     "mountain": f"{REPO}/moutain/coco格式/moutain2coco",
     "sea": f"{REPO}/sea/coco格式/sea2coco",
 }
-OUT = "/home/claude/uav_yolo_dataset"
+OUT = "./uav_yolo_dataset"
 
 
 def convert_split(scene, scene_dir, split):
@@ -72,4 +73,6 @@ names:
 """
     with open(f"{OUT}/data.yaml", "w") as f:
         f.write(yaml_content)
-    print(f"\nTotal: {total['train']} train, {total['val']} val images -> {OUT}/data.yaml")
+    print(
+        f"\nTotal: {total['train']} train, {total['val']} val images -> {OUT}/data.yaml"
+    )
